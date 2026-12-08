@@ -1,0 +1,93 @@
+{
+  "base_currency": "GBP",
+  "fx": {"EUR": 0.86},
+  "fx_source": "ECB / Frankfurter",
+  "fx_as_of": "2026-12-07",
+  "party": {"adults": 2, "children": 0},
+  "time_value_per_hour": 15,
+  "time_value_basis": "per_person",
+  "constraints": {
+    "max_stops": 1,
+    "min_self_transfer_minutes": 180,
+    "min_rating": {"5": 4.7, "10": 8.0}
+  },
+  "max_age_hours": 6,
+  "offers": [
+    {
+      "id": "f1",
+      "leg": "EDI->BCN (return)",
+      "category": "flight",
+      "source": "Google Flights",
+      "title": "EDI-BCN direct (Vueling)",
+      "price": 182.4,
+      "currency": "EUR",
+      "price_basis": "total",
+      "extras": [
+        {"name": "checked bag", "amount": 30, "currency": "EUR", "basis": "per_person", "multiplier": 2},
+        {"name": "EDI Airlink bus", "amount": 6, "currency": "GBP", "basis": "per_person", "multiplier": 2}
+      ],
+      "fees_complete": true,
+      "duration_minutes": 210,
+      "stops": 0,
+      "self_transfer": false,
+      "refundable": false,
+      "link": "https://www.google.com/travel/flights",
+      "checked_at": "2026-12-07T20:00:00Z"
+    },
+    {
+      "id": "f2",
+      "leg": "EDI->BCN (return)",
+      "category": "flight",
+      "source": "Skyscanner",
+      "title": "EDI-BCN via DUB (self-transfer)",
+      "price": 61,
+      "currency": "GBP",
+      "price_basis": "per_person",
+      "extras": [
+        {"name": "checked bag", "amount": 35, "currency": "GBP", "basis": "per_person", "multiplier": 2}
+      ],
+      "fees_complete": false,
+      "duration_minutes": 360,
+      "stops": 1,
+      "self_transfer": true,
+      "connection_minutes": 120,
+      "link": "https://www.skyscanner.net/",
+      "checked_at": "2026-12-07T09:00:00Z"
+    },
+    {
+      "id": "s1",
+      "leg": "Barcelona stay (4 nights)",
+      "category": "stay",
+      "source": "Airbnb",
+      "title": "Gràcia 1-bed",
+      "price": 95,
+      "currency": "EUR",
+      "price_basis": "per_night",
+      "nights": 4,
+      "extras": [
+        {"name": "cleaning", "amount": 45, "currency": "EUR", "basis": "total"}
+      ],
+      "fees_complete": true,
+      "rating": 4.8,
+      "link": "https://www.airbnb.co.uk/"
+    },
+    {
+      "id": "s2",
+      "leg": "Barcelona stay (4 nights)",
+      "category": "stay",
+      "source": "Google Hotels (Booking.com)",
+      "title": "Eixample hotel",
+      "price": 480,
+      "currency": "EUR",
+      "price_basis": "total",
+      "nights": 4,
+      "extras": [
+        {"name": "city tax", "amount": 5.5, "currency": "EUR", "basis": "per_person_per_night"}
+      ],
+      "fees_complete": true,
+      "rating": 8.6,
+      "refundable": true,
+      "link": "https://www.booking.com/"
+    }
+  ]
+}
