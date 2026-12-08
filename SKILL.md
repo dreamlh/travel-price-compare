@@ -158,7 +158,19 @@ Lead with the answer:
 
 Keep facts (prices seen, where, when) separate from judgement (which to pick and why).
 
-## No tools available?
+## No browser or travel connectors? (Zero-Browser Mode)
 
-Without connectors or a browser, run `build_links.py`, give the user the links with one line
-on what to check at each, and the hidden-cost checklist. Never invent prices.
+If the session has neither travel connectors nor a browser tool, **do not fail or invent
+prices** — switch cleanly to Zero-Browser Mode:
+
+1. Run `build_links.py` to generate exact, pre-filled clickable links for every leg and stay.
+2. Use **web search** (if available) to fetch today's FX rate, likely carriers/operators,
+   airline baggage fees, local city/tourist taxes, and rough price ranges (clearly labelled
+   as *web-search estimates, not live checkout quotes*).
+3. Give the user the pre-filled links + the hidden-cost checklist, and offer a **Paste /
+   Screenshot & Compare** loop: *"Click any 2-3 links above and paste the prices (or drop
+   screenshots here) — I'll run `compare.py` immediately to add all hidden fees, convert
+   currencies, and rank the true all-in winner."*
+4. Optionally offer (once) to enable live browsing by adding a free browser MCP such as
+   Playwright MCP (`npx -y @playwright/mcp@latest`) or Chrome DevTools MCP, or a travel
+   connector like Kiwi.com MCP (see `AGENT_INSTALL.md`).

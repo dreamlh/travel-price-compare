@@ -53,6 +53,31 @@ rm -rf "$TMP_DIR"
 
 ---
 
+## Step 2.5: Check Browser / Live-Price Capability (Important!)
+
+Inspect your own active tools:
+- **If you already have a browser tool** (e.g. Antigravity's built-in `browser` subagent, `chrome-devtools` MCP, or `playwright` MCP) **or travel connectors** (Kiwi, Expedia, Booking): you are 100% ready — skip to Step 3.
+- **If you have NO browser tool and NO travel connector** (common in fresh Claude Code, Codex CLI, or Gemini CLI setups):
+  Tell the user in plain language that live price reading needs either a free browser plugin or a travel connector, and offer to set one up right now (wait for their OK before modifying their MCP config):
+
+  1. **Playwright MCP (free browser for any agent, zero API key; requires Node.js / `npx`)**
+     - Claude Code one-liner: `claude mcp add playwright -- npx -y @playwright/mcp@latest`
+     - Generic `mcpServers` JSON (Claude Desktop, Cursor, Antigravity, Gemini CLI):
+       ```json
+       {
+         "playwright": {
+           "command": "npx",
+           "args": ["-y", "@playwright/mcp@latest"]
+         }
+       }
+       ```
+     - Alternative if the user prefers Chrome DevTools: `npx -y chrome-devtools-mcp@latest`.
+  2. **Kiwi.com Remote MCP (zero-browser structured flight search, free, no API key)**
+     - Streamable HTTP endpoint: `https://mcp.kiwi.com` (e.g. `claude mcp add --transport http kiwi https://mcp.kiwi.com`).
+  3. **Or keep Zero-Browser Mode:** The skill still works immediately without any extra setup — it generates pre-filled links, checks FX/bag/tax rules via web search, and computes exact all-in rankings when the user pastes or screenshots prices from the links.
+
+---
+
 ## Step 3: Personalise `preferences.md` (1 Friendly Question)
 
 If `preferences_needs_setup` is `true`, ask the user **one short, plain-language question** (no technical jargon):

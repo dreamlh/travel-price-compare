@@ -70,6 +70,13 @@ rm -rf "$TMP_DIR"
    - **Layer 2 (fail-fast Pass 2):** Opens Skyscanner / Kayak / Booking.com / Vrbo only when it can flip the recommendation, and aborts immediately on CAPTCHA (0 retries) while handing you the pre-filled link.
 5. **Preference constraints enforced in code:** Flags and excludes tight self-transfers (`< 3h`), excess stops, or low-rated stays from `best value` while still showing them transparently in the table.
 
+### What if my AI agent doesn't have a browser?
+
+No problem — the skill handles this automatically in three tiers:
+1. **Built-in browser** (e.g. Antigravity): works out of the box with parallel browsing.
+2. **One-command auto-upgrade** (Claude Code, Codex, Cursor, Gemini CLI): during install, the agent checks its tools and offers to add the free official **Playwright MCP** (`@playwright/mcp`, zero API key) or **Kiwi.com MCP** (`https://mcp.kiwi.com`, zero-browser flight search) for you automatically.
+3. **Zero-Browser Mode (works everywhere immediately):** Even with no browser at all, the skill generates exact pre-filled links, looks up FX rates / bag fees / city taxes via web search, and lets you paste or drop screenshots of 2–3 prices to get an instant all-in comparison table from `compare.py`.
+
 ---
 
 ## Project Layout
